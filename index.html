@@ -295,6 +295,54 @@
         </table>
 
 
+        <h4 class="text-l2 opacity-80 mt-6">Tables on Mobile</h4>
+
+        <p>When tables have many columns or contain long text (like URLs), they can cause horizontal scrolling on mobile devices. Use these classes to handle tables properly:</p>
+
+        <ul class="ml-4 mb-4">
+            <li><code>.table-scroll</code> - Wrap table to allow horizontal scrolling</li>
+            <li><code>.table-text-wrap</code> - Make long text wrap inside cells</li>
+            <li><code>.table-layout-fixed</code> - Fixed table layout for precise column widths</li>
+            <li><code>.text-break</code> - Force break long text at any character</li>
+            <li><code>.text-truncate</code> - Truncate text with ellipsis (requires width)</li>
+        </ul>
+
+        <h5 class="text-l1 opacity-80 mt-4">Example: Table with long URLs</h5>
+
+        <div class="table-scroll table-text-wrap mb-4">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Profile URL</th>
+                        <th>API Endpoint</th>
+                        <th>Filename</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>https://www.example.com/users/1234567890/profile/details/settings/preferences</td>
+                        <td>https://api.service.com/v2/users/1234567890/orders?expand=items,payments,shipping</td>
+                        <td>this_is_a_very_long_filename_without_any_spaces_or_hyphens.txt</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>https://another.example.org/path/to/some/resource/that/is/really/deep/nested</td>
+                        <td>https://api.example.net/v1/endpoint/with/lots/of/parameters?param1=value1&param2=value2&param3=value3</td>
+                        <td>SuperLongProductNameWithoutAnySpacesForTestingPurposes.jpg</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <pre class="p-3 text-mono back-secondary-light color-secondary-dark">
+&lt;div class="table-scroll table-text-wrap"&gt;
+    &lt;table&gt;
+        ...
+    &lt;/table&gt;
+&lt;/div&gt;</pre>
+
 
         <h3 class="text-l3">Colors</h3>
 
