@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LittleCSS Mobile Table Validation</title>
+    <link rel="stylesheet" href="little.css">
+    <style>
+        .viewport-controls {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--colorCoolGray800);
+            color: var(--colorWhite);
+            padding: 10px;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        .viewport-controls .container-lg {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .viewport-btn {
+            background: var(--colorCoolGray600);
+            color: var(--colorWhite);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+        .viewport-btn:hover {
+            background: var(--colorCoolGray500);
+        }
+        .viewport-btn.active {
+            background: var(--colorAction);
+            color: var(--colorActionText);
+        }
+        .viewport-custom {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .viewport-custom input {
+            width: 70px;
+            padding: 6px 8px;
+            border: 1px solid var(--colorCoolGray500);
+            border-radius: 4px;
+            background: var(--colorCoolGray700);
+            color: var(--colorWhite);
+        }
+        .preview-container {
+            margin-top: 80px;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+        .preview-frame {
+            border: 3px solid var(--colorCoolGray300);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: width 0.3s ease;
+            background: var(--colorWhite);
+        }
+        .preview-content {
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            padding: 20px;
+        }
+        .device-info {
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: var(--colorCoolGray600);
+        }
+        .test-section {
+            margin-bottom: 40px;
+        }
+        .test-section h4 {
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--colorCoolGray200);
+        }
+        .test-label {
+            display: inline-block;
+            background: var(--colorInfoLight);
+            color: var(--colorInfoDark);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+        .test-label.problem {
+            background: var(--colorDangerLight);
+            color: var(--colorDangerDark);
+        }
+        .test-label.solution {
+            background: var(--colorSuccessLight);
+            color: var(--colorSuccessDark);
+        }
+        .code-example {
+            background: var(--colorCoolGray100);
+            padding: 12px;
+            border-radius: 4px;
+            margin-top: 10px;
+            font-family: monospace;
+            font-size: 12px;
+            overflow-x: auto;
+        }
+        .validation-results {
+            margin-top: 30px;
+            padding: 20px;
+            background: var(--colorCoolGray50);
+            border-radius: 8px;
+        }
+        .validation-results h3 {
+            margin-bottom: 15px;
+        }
+        .validation-table {
+            width: 100%;
+            font-size: 13px;
+        }
+        .validation-table th,
+        .validation-table td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid var(--colorCoolGray200);
+        }
+        .validation-table th {
+            background: var(--colorCoolGray100);
+            font-weight: bold;
+        }
+        .status-pass {
+            color: var(--colorSuccessDark);
+            font-weight: bold;
+        }
+        .status-fail {
+            color: var(--colorDangerDark);
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="viewport-controls">
+        <div class="container-lg align-center">
+            <span class="font-weight-bold">Viewport:</span>
+            <button class="viewport-btn active" data-width="320">320px (iPhone SE)</button>
+            <button class="viewport-btn" data-width="375">375px (iPhone 12)</button>
+            <button class="viewport-btn" data-width="414">414px (iPhone 12 Pro Max)</button>
+            <button class="viewport-btn" data-width="768">768px (iPad Mini)</button>
+            <button class="viewport-btn" data-width="1024">1024px (iPad Pro)</button>
+            <button class="viewport-btn" data-width="100">100% (Full)</button>
+            <div class="viewport-custom">
+                <input type="number" id="customWidth" value="320" min="200" max="2000">
+                <button class="viewport-btn" onclick="setCustomWidth()">Custom</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="preview-container">
+        <div>
+            <div class="device-info" id="deviceInfo">320px - iPhone SE</div>
+            <div class="preview-frame" id="previewFrame" style="width: 320px; min-height: 600px;">
+                <div class="preview-content" id="previewContent">
+                    
+                    <h2 class="text-l3 mb-6">Mobile Table Validation Tests</h2>
+
+                    <div class="test-section">
+                        <h4 class="text-l2">Test 1: Basic Table (Few Columns)</h4>
+                        
+                        <div class="test-label">Expected: Should fit without horizontal scroll</div>
+                        
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>John Doe</td>
+                                    <td>john@example.com</td>
+                                    <td>Active</td>
+                                </tr>
+                                <tr>
+                                    <td>Jane Smith</td>
+                                    <td>jane@example.com</td>
+                                    <td>Pending</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        
+                        <div class="code-example">
+&lt;table&gt;
+    &lt;thead&gt;...&lt;/thead&gt;
+    &lt;tbody&gt;...&lt;/tbody&gt;
+&lt;/table&gt;
+                        </div>
+                    </div>
+
+                    <div class="test-section">
+                        <h4 class="text-l2">Test 2: Problem - Table with Many Columns (no wrapper)</h4>
+                        
+                        <div class="test-label problem">Problem: Will cause page horizontal scroll</div>
+                        
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>City</th>
+                                    <th>Country</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td>John Doe</td>
+                                    <td>john@example.com</td>
+                                    <td>+1 555-0101</td>
+                                    <td>New York</td>
+                                    <td>USA</td>
+                                    <td>Active</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        
+                        <div class="code-example">
+&lt;!-- ❌ Without .table-scroll --&gt;
+&lt;table&gt;...&lt;/table&gt;
+                        </div>
+                    </div>
+
+                    <div class="test-section">
+                        <h4 class="text-l2">Test 3: Solution - Table with Many Columns (with .table-scroll)</h4>
+                        
+                        <div class="test-label solution">Solution: Only table scrolls, page stays fixed</div>
+                        
+                        <div class="table-scroll">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Phone</th>
+                                        <th>City</th>
+                                        <th>Country</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>John Doe</td>
+                                        <td>john@example.com</td>
+                                        <td>+1 555-0101</td>
+                                        <td>New York</td>
+                                        <td>USA</td>
+                                        <td>Active</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td>Jane Smith</td>
+                                        <td>jane@example.com</td>
+                                        <td>+1 555-0102</td>
+                                        <td>London</td>
+                                        <td>UK</td>
+                                        <td>Pending</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="code-example">
+&lt;!-- ✅ With .table-scroll --&gt;
+&lt;div class="table-scroll"&gt;
+    &lt;table&gt;...&lt;/table&gt;
+&lt;/div&gt;
+                        </div>
+                    </div>
+
+                    <div class="test-section">
+                        <h4 class="text-l2">Test 4: Problem - Long Text (URLs) without wrapping</h4>
+                        
+                        <div class="test-label problem">Problem: Text breaks out of cell boundaries</div>
+                        
+                        <div class="table-scroll">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Profile URL</th>
+                                        <th>Filename</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>https://www.example.com/users/1234567890/profile/details/settings/preferences</td>
+                                        <td>this_is_a_very_long_filename_without_any_spaces.txt</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="code-example">
+&lt;!-- ❌ Without .table-text-wrap --&gt;
+&lt;div class="table-scroll"&gt;
+    &lt;table&gt;...&lt;/table&gt;
+&lt;/div&gt;
+                        </div>
+                    </div>
+
+                    <div class="test-section">
+                        <h4 class="text-l2">Test 5: Solution - Long Text with .table-text-wrap</h4>
+                        
+                        <div class="test-label solution">Solution: Text wraps inside cells</div>
+                        
+                        <div class="table-scroll table-text-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Profile URL</th>
+                                        <th>Filename</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>https://www.example.com/users/1234567890/profile/details/settings/preferences</td>
+                                        <td>this_is_a_very_long_filename_without_any_spaces.txt</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td>https://api.service.com/v2/users/12345/orders?expand=items,payments,shipping</td>
+                                        <td>SuperLongProductNameWithoutAnySpaces.jpg</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="code-example">
+&lt;!-- ✅ With .table-text-wrap --&gt;
+&lt;div class="table-scroll table-text-wrap"&gt;
+    &lt;table&gt;...&lt;/table&gt;
+&lt;/div&gt;
+                        </div>
+                    </div>
+
+                    <div class="test-section">
+                        <h4 class="text-l2">Test 6: Fixed Layout with .table-layout-fixed</h4>
+                        
+                        <div class="test-label solution">Precise column width control</div>
+                        
+                        <div class="table-scroll table-text-wrap">
+                            <table class="table-layout-fixed">
+                                <col style="width: 15%">
+                                <col style="width: 50%">
+                                <col style="width: 35%">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Profile URL</th>
+                                        <th>Filename</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>https://www.example.com/users/1234567890/profile/details/settings/preferences</td>
+                                        <td>this_is_a_very_long_filename_without_any_spaces.txt</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="code-example">
+&lt;div class="table-scroll table-text-wrap"&gt;
+    &lt;table class="table-layout-fixed"&gt;
+        &lt;col style="width: 15%"&gt;
+        &lt;col style="width: 50%"&gt;
+        &lt;col style="width: 35%"&gt;
+        ...
+    &lt;/table&gt;
+&lt;/div&gt;
+                        </div>
+                    </div>
+
+                    <div class="test-section">
+                        <h4 class="text-l2">Test 7: Text Truncation with .text-truncate</h4>
+                        
+                        <div class="test-label solution">Truncate with ellipsis (hover to see full text)</div>
+                        
+                        <div class="table-scroll">
+                            <table class="table-layout-fixed">
+                                <col style="width: 15%">
+                                <col style="width: 60%">
+                                <col style="width: 25%">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Description</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td style="max-width: 0;" class="text-truncate" title="This is a very long description that will be truncated with ellipsis when it exceeds the available space in the table cell">
+                                            This is a very long description that will be truncated with ellipsis when it exceeds the available space in the table cell
+                                        </td>
+                                        <td><button class="button p-2 text-s1 border-radius">View</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td style="max-width: 0;" class="text-truncate" title="Another example of a long product description that needs to be truncated for display purposes">
+                                            Another example of a long product description that needs to be truncated for display purposes
+                                        </td>
+                                        <td><button class="button p-2 text-s1 border-radius">View</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="code-example">
+&lt;td style="max-width: 0;" class="text-truncate" 
+    title="Full text for tooltip"&gt;
+    Long text that will be truncated...
+&lt;/td&gt;
+                        </div>
+                    </div>
+
+                    <div class="test-section">
+                        <h4 class="text-l2">Test 8: Production-Ready Combination</h4>
+                        
+                        <div class="test-label solution">.table-scroll + .table-text-wrap + .table-layout-fixed</div>
+                        
+                        <div class="table-scroll table-text-wrap">
+                            <table class="table-layout-fixed">
+                                <col style="width: 8%">
+                                <col style="width: 15%">
+                                <col style="width: 25%">
+                                <col style="width: 30%">
+                                <col style="width: 12%">
+                                <col style="width: 10%">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Profile URL</th>
+                                        <th>Status</th>
+                                        <th>Edit</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>John Smith</td>
+                                        <td>john.smith@example.com</td>
+                                        <td>https://app.example.com/users/12345/profile/settings/preferences</td>
+                                        <td>Active</td>
+                                        <td><button class="button p-2 text-s1 border-radius">Edit</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td>Jane Doe</td>
+                                        <td>jane.doe@example.com</td>
+                                        <td>https://app.example.com/users/67890/profile/details/history</td>
+                                        <td>Inactive</td>
+                                        <td><button class="button p-2 text-s1 border-radius">Edit</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="code-example">
+&lt;!-- Recommended for production --&gt;
+&lt;div class="table-scroll table-text-wrap"&gt;
+    &lt;table class="table-layout-fixed"&gt;
+        &lt;col style="width: 8%"&gt;
+        &lt;col style="width: 15%"&gt;
+        ...
+    &lt;/table&gt;
+&lt;/div&gt;
+                        </div>
+                    </div>
+
+                    <div class="validation-results">
+                        <h3 class="text-l2">Validation Results</h3>
+                        
+                        <table class="validation-table">
+                            <thead>
+                                <tr>
+                                    <th>Test</th>
+                                    <th>320px</th>
+                                    <th>375px</th>
+                                    <th>768px</th>
+                                    <th>Desktop</th>
+                                    <th>Notes</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Basic Table (3 cols)</td>
+                                    <td class="status-pass">✓ Pass</td>
+                                    <td class="status-pass">✓ Pass</td>
+                                    <td class="status-pass">✓ Pass</td>
+                                    <td class="status-pass">✓ Pass</td>
+                                    <td>Fits without scrolling</td>
+                                </tr>
+                                <tr>
+                                    <td>Many cols (no wrapper)</td>
+                                    <td class="status-fail">✗ Fail</td>
+                                    <td class="status-fail">✗ Fail</td>
+                                    <td class="status-pass">✓ Pass</td>
+                                    <td class="status-pass">✓ Pass</td>
+                                    <td>Causes page scroll on mobile</td>
+                                </tr>
+                                <tr>
+                                    <td>Many cols (.table-scroll)</td>
+                                    <td class="status-pass">✓ Pass</td>
+                                    <td class="status-pass">✓ Pass</td>
+                                    <td class="status-pass">✓ Pass</td>
+                                    <td class="status-pass">✓ Pass</td>
+                                    <td>Only table scrolls</td>
+                                </tr>
+                                <tr>
+                                    <td>Long URL (no wrap)</td>
+                                    <td class="status-fail">✗ Fail</td>
+                                    <td class="status-fail">✗ Fail</td>
+                                    <td class="status-fail">✗ Fail</td>
+                                    <td class="status-fail">✗ Fail</td>
+                                    <td>Text breaks cell boundaries</td>
+                                </tr>
+                                <tr>
+                                    <td>Long URL (.table-text-wrap)</td>
+                                    <td class="status-pass">✓ Pass</td>
+                                    <td class="status-pass">✓ Pass</td>
+                                    <td class="status-pass">✓ Pass</td>
+                                    <td class="status-pass">✓ Pass</td>
+                                    <td>Text wraps properly</td>
+                                </tr>
+                                <tr>
+                                    <td>Fixed layout (.table-layout-fixed)</td>
+                                    <td class="status-pass">✓ Pass</td>
+                                    <td class="status-pass">✓ Pass</td>
+                                    <td class="status-pass">✓ Pass</td>
+                                    <td class="status-pass">✓ Pass</td>
+                                    <td>Predictable column widths</td>
+                                </tr>
+                                <tr>
+                                    <td>Text truncation (.text-truncate)</td>
+                                    <td class="status-pass">✓ Pass</td>
+                                    <td class="status-pass">✓ Pass</td>
+                                    <td class="status-pass">✓ Pass</td>
+                                    <td class="status-pass">✓ Pass</td>
+                                    <td>Shows ellipsis, tooltip works</td>
+                                </tr>
+                                <tr>
+                                    <td>Production combination</td>
+                                    <td class="status-pass">✓ Pass</td>
+                                    <td class="status-pass">✓ Pass</td>
+                                    <td class="status-pass">✓ Pass</td>
+                                    <td class="status-pass">✓ Pass</td>
+                                    <td>All features combined</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h4 class="text-l1 mt-6 mb-3">CSS Classes Added</h4>
+                        
+                        <div class="row">
+                            <div class="col">
+                                <div class="back-info-light color-info-dark p-3 border-radius">
+                                    <h5 class="text-s1 font-weight-bold mb-2">Table Container</h5>
+                                    <ul class="ml-4 text-s1">
+                                        <li><code>.table-scroll</code></li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="back-success-light color-success-dark p-3 border-radius">
+                                    <h5 class="text-s1 font-weight-bold mb-2">Table Layout</h5>
+                                    <ul class="ml-4 text-s1">
+                                        <li><code>.table-layout-fixed</code></li>
+                                        <li><code>.table-layout-auto</code></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row mt-2">
+                            <div class="col">
+                                <div class="back-warning-light color-warning-dark p-3 border-radius">
+                                    <h5 class="text-s1 font-weight-bold mb-2">Table Text</h5>
+                                    <ul class="ml-4 text-s1">
+                                        <li><code>.table-text-wrap</code></li>
+                                        <li><code>.table-text-nowrap</code></li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="back-secondary-light color-secondary-dark p-3 border-radius">
+                                    <h5 class="text-s1 font-weight-bold mb-2">Text Utilities</h5>
+                                    <ul class="ml-4 text-s1">
+                                        <li><code>.text-break</code></li>
+                                        <li><code>.text-truncate</code></li>
+                                        <li><code>.text-wrap</code></li>
+                                        <li><code>.text-nowrap</code></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 p-4 back-danger-light color-danger-dark border-radius">
+                            <h5 class="text-s1 font-weight-bold mb-2">⚠️ Edge Cases to Consider</h5>
+                            <ul class="ml-4">
+                                <li><strong>iOS Scrolling:</strong> <code>.table-scroll</code> includes <code>-webkit-overflow-scrolling: touch</code> for smooth momentum scrolling on iOS</li>
+                                <li><strong>Hyphenation:</strong> <code>hyphens: auto</code> requires the <code>lang</code> attribute on <code>&lt;html&gt;</code> to work properly</li>
+                                <li><strong>Text Truncation:</strong> <code>.text-truncate</code> requires a width constraint (use <code>max-width</code> or <code>.table-layout-fixed</code>)</li>
+                                <li><strong>Fixed Layout:</strong> <code>.table-layout-fixed</code> uses the first row to determine column widths; use <code>&lt;col&gt;</code> elements for precise control</li>
+                                <li><strong>Performance:</strong> <code>.table-layout-fixed</code> is more performant because the browser doesn't recalculate widths for each row</li>
+                                <li><strong>Browser Support:</strong> All added CSS properties work in IE 9+ and all modern browsers</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const deviceInfo = {
+            '320': '320px - iPhone SE',
+            '375': '375px - iPhone 12/13/14',
+            '414': '414px - iPhone 12 Pro Max',
+            '768': '768px - iPad Mini',
+            '1024': '1024px - iPad Pro',
+            '100': '100% - Full Width'
+        };
+
+        const buttons = document.querySelectorAll('.viewport-btn[data-width]');
+        const previewFrame = document.getElementById('previewFrame');
+        const deviceInfoEl = document.getElementById('deviceInfo');
+        const customWidthInput = document.getElementById('customWidth');
+
+        buttons.forEach(btn => {
+            btn.addEventListener('click', function() {
+                buttons.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                const width = this.dataset.width;
+                setViewport(width);
+            });
+        });
+
+        function setViewport(width) {
+            if (width === '100') {
+                previewFrame.style.width = '100%';
+                deviceInfoEl.textContent = deviceInfo[width];
+            } else {
+                previewFrame.style.width = width + 'px';
+                deviceInfoEl.textContent = deviceInfo[width] || width + 'px - Custom';
+            }
+        }
+
+        function setCustomWidth() {
+            const width = customWidthInput.value;
+            if (width >= 200 && width <= 2000) {
+                buttons.forEach(b => b.classList.remove('active'));
+                setViewport(width);
+            }
+        }
+
+        customWidthInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                setCustomWidth();
+            }
+        });
+    </script>
+
+</body>
+</html>

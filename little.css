@@ -989,3 +989,58 @@ d8888b.  .d8b.  d8888b. d8888b. d888888b d8b   db  d888b
 .pl-7 {padding-left:var(--width7)}
 .pl-8 {padding-left:var(--width8)}
 .pl-9 {padding-left:var(--width9)}
+
+.overflow-auto {overflow: auto}
+.overflow-x-auto {overflow-x: auto}
+.overflow-y-auto {overflow-y: auto}
+.overflow-hidden {overflow: hidden}
+.overflow-x-hidden {overflow-x: hidden}
+.overflow-y-hidden {overflow-y: hidden}
+.overflow-scroll {overflow: scroll}
+.overflow-x-scroll {overflow-x: scroll}
+.overflow-y-scroll {overflow-y: scroll}
+
+.table-scroll {
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+	width: 100%;
+}
+
+.table-layout-fixed {
+	table-layout: fixed;
+	width: 100%;
+}
+.table-layout-auto {
+	table-layout: auto;
+}
+
+.table-text-wrap th,
+.table-text-wrap td {
+	overflow-wrap: break-word;
+	word-wrap: break-word;
+	word-break: break-word;
+	hyphens: auto;
+}
+.table-text-nowrap th,
+.table-text-nowrap td {
+	white-space: nowrap;
+}
+
+.text-wrap {
+	white-space: normal;
+	overflow-wrap: break-word;
+	word-wrap: break-word;
+}
+.text-nowrap {
+	white-space: nowrap;
+}
+.text-break {
+	overflow-wrap: break-word;
+	word-wrap: break-word;
+	word-break: break-all;
+}
+.text-truncate {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}

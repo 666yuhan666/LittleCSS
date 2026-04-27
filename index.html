@@ -295,6 +295,267 @@
         </table>
 
 
+        <h3 class="text-l2 opacity-80 mt-6">Tables on Mobile</h3>
+
+        <p>When using tables on mobile devices, you may encounter issues with wide tables or long text. LittleCSS provides several utility classes to handle these cases.</p>
+
+
+        <h4 class="text-l1 opacity-80 mt-4 mb-3">Example 1: Basic Table (Few Columns)</h4>
+
+        <p>For tables with 3-5 columns, the default behavior usually works well. No special classes needed.</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>John Doe</td>
+                    <td>john@example.com</td>
+                    <td>Active</td>
+                </tr>
+                <tr>
+                    <td>Jane Smith</td>
+                    <td>jane@example.com</td>
+                    <td>Pending</td>
+                </tr>
+                <tr>
+                    <td>Bob Wilson</td>
+                    <td>bob@example.com</td>
+                    <td>Active</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <pre class="p-3 text-mono back-secondary-light color-secondary-dark mt-2">
+&lt;table&gt;
+    &lt;thead&gt;
+        &lt;tr&gt;
+            &lt;th&gt;Name&lt;/th&gt;
+            &lt;th&gt;Email&lt;/th&gt;
+            &lt;th&gt;Status&lt;/th&gt;
+        &lt;/tr&gt;
+    &lt;/thead&gt;
+    ...
+&lt;/table&gt;</pre>
+
+
+        <h4 class="text-l1 opacity-80 mt-6 mb-3">Example 2: Table with Many Columns</h4>
+
+        <p>When a table has 6 or more columns, use <code>.table-scroll</code> to allow horizontal scrolling while keeping the rest of the page fixed.</p>
+
+        <div class="table-scroll">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>City</th>
+                        <th>Country</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>John Doe</td>
+                        <td>john@example.com</td>
+                        <td>+1 555-0101</td>
+                        <td>New York</td>
+                        <td>USA</td>
+                        <td>Active</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Jane Smith</td>
+                        <td>jane@example.com</td>
+                        <td>+1 555-0102</td>
+                        <td>London</td>
+                        <td>UK</td>
+                        <td>Pending</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Bob Wilson</td>
+                        <td>bob@example.com</td>
+                        <td>+1 555-0103</td>
+                        <td>Paris</td>
+                        <td>France</td>
+                        <td>Active</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <pre class="p-3 text-mono back-secondary-light color-secondary-dark mt-2">
+&lt;div class="table-scroll"&gt;
+    &lt;table&gt;
+        &lt;thead&gt;
+            &lt;tr&gt;
+                &lt;th&gt;ID&lt;/th&gt;
+                &lt;th&gt;Name&lt;/th&gt;
+                &lt;th&gt;Email&lt;/th&gt;
+                &lt;th&gt;Phone&lt;/th&gt;
+                &lt;th&gt;City&lt;/th&gt;
+                &lt;th&gt;Country&lt;/th&gt;
+                &lt;th&gt;Status&lt;/th&gt;
+            &lt;/tr&gt;
+        &lt;/thead&gt;
+        ...
+    &lt;/table&gt;
+&lt;/div&gt;</pre>
+
+
+        <h4 class="text-l1 opacity-80 mt-6 mb-3">Example 3: Table with Long Text (URLs, filenames)</h4>
+
+        <p>When cells contain long continuous text like URLs or filenames, use <code>.table-text-wrap</code> to make the text wrap inside cells. Combine with <code>.table-layout-fixed</code> for precise control.</p>
+
+        <div class="table-scroll table-text-wrap">
+            <table class="table-layout-fixed">
+                <col style="width: 10%">
+                <col style="width: 35%">
+                <col style="width: 35%">
+                <col style="width: 20%">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Profile URL</th>
+                        <th>API Endpoint</th>
+                        <th>Filename</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>https://www.example.com/users/1234567890/profile/details/settings/preferences</td>
+                        <td>https://api.service.com/v2/users/1234567890/orders?expand=items,payments,shipping</td>
+                        <td>this_is_a_very_long_filename_without_any_spaces_or_hyphens.txt</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>https://another.example.org/path/to/some/resource/that/is/really/deep/nested/layer</td>
+                        <td>https://api.example.net/v1/endpoint/with/lots/of/parameters?param1=value1&param2=value2</td>
+                        <td>SuperLongProductNameWithoutAnySpacesForTestingPurposes.jpg</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <pre class="p-3 text-mono back-secondary-light color-secondary-dark mt-2">
+&lt;div class="table-scroll table-text-wrap"&gt;
+    &lt;table class="table-layout-fixed"&gt;
+        &lt;col style="width: 10%"&gt;
+        &lt;col style="width: 35%"&gt;
+        &lt;col style="width: 35%"&gt;
+        &lt;col style="width: 20%"&gt;
+        &lt;thead&gt;
+            &lt;tr&gt;
+                &lt;th&gt;ID&lt;/th&gt;
+                &lt;th&gt;Profile URL&lt;/th&gt;
+                &lt;th&gt;API Endpoint&lt;/th&gt;
+                &lt;th&gt;Filename&lt;/th&gt;
+            &lt;/tr&gt;
+        &lt;/thead&gt;
+        ...
+    &lt;/table&gt;
+&lt;/div&gt;</pre>
+
+
+        <h4 class="text-l1 opacity-80 mt-6 mb-3">Example 4: Text Truncation</h4>
+
+        <p>Use <code>.text-truncate</code> to truncate text with ellipsis. Requires a width constraint.</p>
+
+        <div class="table-scroll">
+            <table class="table-layout-fixed">
+                <col style="width: 15%">
+                <col style="width: 55%">
+                <col style="width: 15%">
+                <col style="width: 15%">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Description (truncated)</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td style="max-width: 0;" class="text-truncate" title="This is a very long description that will be truncated with ellipsis when it exceeds the available space">
+                            This is a very long description that will be truncated with ellipsis when it exceeds the available space
+                        </td>
+                        <td>Active</td>
+                        <td><button class="button p-2 text-s1 border-radius">View</button></td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td style="max-width: 0;" class="text-truncate" title="Another example of a long product description that needs to be truncated">
+                            Another example of a long product description that needs to be truncated
+                        </td>
+                        <td>Pending</td>
+                        <td><button class="button p-2 text-s1 border-radius">View</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <pre class="p-3 text-mono back-secondary-light color-secondary-dark mt-2">
+&lt;td style="max-width: 0;" class="text-truncate" title="Full text here"&gt;
+    Long text that will be truncated...
+&lt;/td&gt;</pre>
+
+
+        <h4 class="text-l1 opacity-80 mt-6 mb-3">Quick Reference</h4>
+
+        <div class="row">
+            <div class="col">
+                <div class="back-info-light color-info-dark p-3 border-radius">
+                    <h5 class="text-s1 font-weight-bold mb-2">Table Container</h5>
+                    <ul class="ml-4 text-s1">
+                        <li><code>.table-scroll</code> - Horizontal scroll</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col">
+                <div class="back-success-light color-success-dark p-3 border-radius">
+                    <h5 class="text-s1 font-weight-bold mb-2">Table Layout</h5>
+                    <ul class="ml-4 text-s1">
+                        <li><code>.table-layout-fixed</code> - Fixed width</li>
+                        <li><code>.table-layout-auto</code> - Auto width</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-2">
+            <div class="col">
+                <div class="back-warning-light color-warning-dark p-3 border-radius">
+                    <h5 class="text-s1 font-weight-bold mb-2">Text Wrapping</h5>
+                    <ul class="ml-4 text-s1">
+                        <li><code>.table-text-wrap</code> - Wrap in cells</li>
+                        <li><code>.table-text-nowrap</code> - No wrap</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col">
+                <div class="back-secondary-light color-secondary-dark p-3 border-radius">
+                    <h5 class="text-s1 font-weight-bold mb-2">Text Utilities</h5>
+                    <ul class="ml-4 text-s1">
+                        <li><code>.text-break</code> - Force break</li>
+                        <li><code>.text-truncate</code> - Ellipsis</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+
 
         <h3 class="text-l3">Colors</h3>
 
